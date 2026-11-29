@@ -1,14 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://seameet.ai/ar/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/da/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/de/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
     <loc>https://seameet.ai/en/</loc>
     <lastmod>2026-11-29T17:14:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/en/about/</loc>
@@ -736,14 +754,67 @@
 
   </url>
   <url>
+    <loc>https://seameet.ai/es/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/fa/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/fil/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/fr/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/hi/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/id/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/it/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/ja/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
     <loc>https://seameet.ai/ko/</loc>
     <lastmod>2026-11-29T17:14:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/ko/features/ai-assistant/</loc>
@@ -763,6 +834,62 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/pricing/" />
     <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/pricing/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/pricing/" />
+  </url>
+  <url>
+    <loc>https://seameet.ai/ms/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/pl/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/pt/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/ro/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/ru/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/ta/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/th/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
+    <loc>https://seameet.ai/vi/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/compare/</loc>
@@ -1021,10 +1148,7 @@
     <lastmod>2026-11-21T06:32:24.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/convert-files/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/convert-files/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/convert-files/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/convert-files/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/en/docs/agents/</loc>
@@ -1083,20 +1207,14 @@
     <lastmod>2026-11-09T18:36:34.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/logi-mx-keypad/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/logi-mx-keypad/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/logi-mx-keypad/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/logi-mx-keypad/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/en/on-device/</loc>
     <lastmod>2026-11-11T08:23:17.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/on-device/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/on-device/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/on-device/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/on-device/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/en/privacy/</loc>
@@ -1117,10 +1235,7 @@
     <lastmod>2026-11-21T06:32:24.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/transcribe-files/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/transcribe-files/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/transcribe-files/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/transcribe-files/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/en/why-agentic-meeting-copilot/</loc>
@@ -1442,10 +1557,7 @@
     <lastmod>2026-11-21T06:32:24.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/convert-files/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/convert-files/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/convert-files/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/convert-files/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/ko/download/</loc>
@@ -1462,30 +1574,21 @@
     <lastmod>2026-11-09T18:36:34.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/logi-mx-keypad/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/logi-mx-keypad/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/logi-mx-keypad/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/logi-mx-keypad/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/ko/on-device/</loc>
     <lastmod>2026-11-11T08:23:17.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/on-device/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/on-device/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/on-device/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/on-device/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/ko/transcribe-files/</loc>
     <lastmod>2026-11-21T06:32:24.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/transcribe-files/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/transcribe-files/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/transcribe-files/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/transcribe-files/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/ms/convert-files/</loc>
@@ -1754,6 +1857,13 @@
 
   </url>
   <url>
+    <loc>https://seameet.ai/zh-CN/</loc>
+    <lastmod>2026-11-29T17:14:01.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+  </url>
+  <url>
     <loc>https://seameet.ai/zh-CN/convert-files/</loc>
     <lastmod>2026-11-21T06:32:24.000Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -1786,10 +1896,7 @@
     <lastmod>2026-11-29T17:14:01.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/compare/fireflies/</loc>
@@ -1850,10 +1957,7 @@
     <lastmod>2026-11-21T06:32:24.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/convert-files/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/convert-files/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/convert-files/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/convert-files/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/download/</loc>
@@ -1933,29 +2037,20 @@
     <lastmod>2026-11-09T18:36:34.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/logi-mx-keypad/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/logi-mx-keypad/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/logi-mx-keypad/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/logi-mx-keypad/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/on-device/</loc>
     <lastmod>2026-11-11T08:23:17.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/on-device/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/on-device/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/on-device/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/on-device/" />
+
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/transcribe-files/</loc>
     <lastmod>2026-11-21T06:32:24.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/transcribe-files/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/transcribe-files/" />
-    <xhtml:link rel="alternate" hreflang="ko" href="https://seameet.ai/ko/transcribe-files/" />
-    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/transcribe-files/" />
+
   </url>
 </urlset>
