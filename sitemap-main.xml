@@ -37,7 +37,7 @@
   </url>
   <url>
     <loc>https://seameet.ai/en/compare/</loc>
-    <lastmod>2026-11-25T05:47:21.000Z</lastmod>
+    <lastmod>2026-12-04T08:40:30.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/compare/" />
@@ -498,7 +498,9 @@
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/record/screen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/record/screen/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/record/screen/" />
   </url>
   <url>
     <loc>https://seameet.ai/en/record/signal/</loc>
@@ -907,7 +909,7 @@
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/compare/</loc>
-    <lastmod>2026-11-25T05:47:21.000Z</lastmod>
+    <lastmod>2026-12-04T08:40:30.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/compare/" />
@@ -968,6 +970,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/record/microsoft-teams/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/record/microsoft-teams/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/record/microsoft-teams/" />
+  </url>
+  <url>
+    <loc>https://seameet.ai/zh-TW/record/screen/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/record/screen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/record/screen/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/record/screen/" />
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/record/telegram/</loc>
@@ -1120,6 +1131,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/compare/granola/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/compare/granola/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/compare/granola/" />
+  </url>
+  <url>
+    <loc>https://seameet.ai/en/compare/loom/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+
   </url>
   <url>
     <loc>https://seameet.ai/en/compare/notta/</loc>
