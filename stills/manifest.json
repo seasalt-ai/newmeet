@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-01T19:30:55.361Z",
-  "appVersion": "6.1.4",
-  "appSha": "bac0f13fe",
+  "generatedAt": "2026-12-03T06:29:43.383Z",
+  "appVersion": "6.2.0",
+  "appSha": "32b2fca73",
   "stills": [
     {
       "video": "00",
@@ -10750,10 +10750,10 @@
   ],
   "filteredBy": {
     "tool": "scripts/sync-stills.mjs",
-    "source": "/home/meta-agent/seasalt.ai/sm-stills00",
-    "declaredPairs": 59,
+    "source": "/home/meta-agent/seasalt.ai/seameet-app-desktop",
+    "declaredPairs": 70,
     "directRefs": 303,
-    "keptOf": 1355,
-    "at": "2026-12-01T21:43:04.926Z"
+    "keptOf": 1427,
+    "at": "2026-12-07T16:14:30.965Z"
   }
 }
