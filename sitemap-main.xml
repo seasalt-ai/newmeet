@@ -1183,6 +1183,15 @@
 
   </url>
   <url>
+    <loc>https://seameet.ai/en/discord-transcription-bot/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/discord-transcription-bot/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/discord-transcription-bot/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/discord-transcription-bot/" />
+  </url>
+  <url>
     <loc>https://seameet.ai/en/docs/agents/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -2186,6 +2195,15 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 
+  </url>
+  <url>
+    <loc>https://seameet.ai/zh-TW/discord-transcription-bot/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/discord-transcription-bot/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/discord-transcription-bot/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/discord-transcription-bot/" />
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/download/</loc>
