@@ -1199,6 +1199,15 @@
 
   </url>
   <url>
+    <loc>https://seameet.ai/en/docs/agents/video-messages/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/docs/agents/video-messages/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/docs/agents/video-messages/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/docs/agents/video-messages/" />
+  </url>
+  <url>
     <loc>https://seameet.ai/en/download/</loc>
     <lastmod>2026-11-28T17:05:33.000Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -2204,6 +2213,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/discord-transcription-bot/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/discord-transcription-bot/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/discord-transcription-bot/" />
+  </url>
+  <url>
+    <loc>https://seameet.ai/zh-TW/docs/agents/video-messages/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/docs/agents/video-messages/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/docs/agents/video-messages/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/docs/agents/video-messages/" />
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/download/</loc>
