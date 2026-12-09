@@ -1017,6 +1017,13 @@
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/record/zoom/" />
   </url>
   <url>
+    <loc>https://seameet.ai/agent.md</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+
+  </url>
+  <url>
     <loc>https://seameet.ai/ar/convert-files/</loc>
     <lastmod>2026-11-21T06:32:24.000Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -1282,12 +1289,21 @@
   </url>
   <url>
     <loc>https://seameet.ai/en/send-video-from-ai-agent/</loc>
-    <lastmod>2026-12-09T00:42:22.000Z</lastmod>
+    <lastmod>2026-12-09T02:45:05.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/send-video-from-ai-agent/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/send-video-from-ai-agent/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/send-video-from-ai-agent/" />
+  </url>
+  <url>
+    <loc>https://seameet.ai/en/share-video-link-command-line/</loc>
+    <lastmod>2026-12-09T02:45:05.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/share-video-link-command-line/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/share-video-link-command-line/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/share-video-link-command-line/" />
   </url>
   <url>
     <loc>https://seameet.ai/en/terms/</loc>
@@ -2328,12 +2344,21 @@
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/send-video-from-ai-agent/</loc>
-    <lastmod>2026-12-09T00:42:22.000Z</lastmod>
+    <lastmod>2026-12-09T02:45:05.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/send-video-from-ai-agent/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/send-video-from-ai-agent/" />
     <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/send-video-from-ai-agent/" />
+  </url>
+  <url>
+    <loc>https://seameet.ai/zh-TW/share-video-link-command-line/</loc>
+    <lastmod>2026-12-09T02:45:05.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seameet.ai/en/share-video-link-command-line/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://seameet.ai/en/share-video-link-command-line/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://seameet.ai/zh-TW/share-video-link-command-line/" />
   </url>
   <url>
     <loc>https://seameet.ai/zh-TW/transcribe-files/</loc>

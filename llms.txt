@@ -20,6 +20,7 @@ many opened it. The line a user can paste to any agent:
 
 - [Agent guide as plain markdown](https://seameet.ai/agent.md): limits, view counts, the curl API for agents without Node, every error and its fix
 - [Send a video from your AI agent](https://seameet.ai/en/send-video-from-ai-agent/): what the recipient sees, who watched (zh-TW: https://seameet.ai/zh-TW/send-video-from-ai-agent/)
+- [Share a video file as a link from the command line](https://seameet.ai/en/share-video-link-command-line/): `npx seameet send`, its output, views, limits, the ffmpeg fixes, the curl API without Node (zh-TW: https://seameet.ai/zh-TW/share-video-link-command-line/)
 
 ## Start here
 
