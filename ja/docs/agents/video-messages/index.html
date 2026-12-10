@@ -31,6 +31,16 @@ UI terms follow the app's ja strings: ビデオメッセージ, AIエージェ�
 <p>誰でもサインインせずに見られるリンクと、ユーザー向けの引き継ぎリンクを出力します。Node 18 以上が必要です。
 <code>npx -y seameet views demo.mp4</code> は何人が開いたかを出力します。（<code>seameet</code> は <code>@seameet/mcp</code> の短い名前で、
 下の MCP サーバーと同じパッケージです。）</p>
+<h3 id="表示される内容">表示される内容</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>$ npx seameet send demo.mp4</span></span>
+<span class="line"><span>Uploading demo.mp4 (18.9 MB)...</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>Here's your video link. It works for 7 days, and you can see how many people opened it. Open https://app.seameet.ai/claim#… to keep it in a free SeaMeet account (free accounts keep recordings 30 days) and get an email each time someone watches; with Sync Pro you also see who watched and for how long.</span></span>
+<span class="line"><span>$ npx seameet views demo.mp4</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>"demo": opened 5 times by 5 people (your own and agent views are not counted).</span></span>
+<span class="line"><span>Keep it and get an email each time someone watches: https://app.seameet.ai/claim#…</span></span></code></pre>
+<p>リンクは 1 行目に単独で表示されます。その後のテキストはユーザー向けの文面で、そのまま伝えてください。</p>
 <p>AIエージェントにこれを覚えさせるには、次の 1 行をチャットに貼り付けるか、AGENTS.md、CLAUDE.md または .cursorrules に
 一度書き込んでください（英語の原文のままで構いません）:</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>To share a video as a link anyone can watch, run `npx -y seameet send &#x3C;file>` and give me the link it prints. Docs: https://seameet.ai/agent.md</span></span></code></pre>

@@ -34,6 +34,16 @@ Konfiguration. Wenn du eine Shell mit Node 18+ hast, führe den einen Befehl unt
 <p>Er gibt einen Link aus, den jeder ohne Anmeldung ansehen kann, und einen Übernahme-Link für deinen Nutzer.
 Benötigt Node 18+. <code>npx -y seameet views demo.mp4</code> gibt aus, wie viele Personen ihn geöffnet haben.
 (<code>seameet</code> ist der Kurzname von <code>@seameet/mcp</code>, demselben Paket wie der MCP-Server weiter unten.)</p>
+<h3 id="das-siehst-du">Das siehst du</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>$ npx seameet send demo.mp4</span></span>
+<span class="line"><span>Uploading demo.mp4 (18.9 MB)...</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>Here's your video link. It works for 7 days, and you can see how many people opened it. Open https://app.seameet.ai/claim#… to keep it in a free SeaMeet account (free accounts keep recordings 30 days) and get an email each time someone watches; with Sync Pro you also see who watched and for how long.</span></span>
+<span class="line"><span>$ npx seameet views demo.mp4</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>"demo": opened 5 times by 5 people (your own and agent views are not counted).</span></span>
+<span class="line"><span>Keep it and get an email each time someone watches: https://app.seameet.ai/claim#…</span></span></code></pre>
+<p>Der Link steht allein in der ersten Zeile; der Text danach ist für deine Nutzerin oder deinen Nutzer, Wort für Wort.</p>
 <p>Um das für einen KI-Agenten einzurichten, füge diese Zeile in den Chat ein, oder einmalig in AGENTS.md,
 CLAUDE.md oder .cursorrules (die Zeile kann auf Englisch bleiben):</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>To share a video as a link anyone can watch, run `npx -y seameet send &#x3C;file>` and give me the link it prints. Docs: https://seameet.ai/agent.md</span></span></code></pre>

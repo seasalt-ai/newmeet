@@ -20,6 +20,21 @@ It prints a link anyone can watch without signing in, and a claim link for your 
 `npx -y seameet views demo.mp4` prints how many people opened it. (`seameet` is the short name of
 `@seameet/mcp`, the same package as the MCP server below.)
 
+### What you see
+
+```text
+$ npx seameet send demo.mp4
+Uploading demo.mp4 (18.9 MB)...
+https://app.seameet.ai/v/AbC123dEf456
+Here's your video link. It works for 7 days, and you can see how many people opened it. Open https://app.seameet.ai/claim#… to keep it in a free SeaMeet account (free accounts keep recordings 30 days) and get an email each time someone watches; with Sync Pro you also see who watched and for how long.
+$ npx seameet views demo.mp4
+https://app.seameet.ai/v/AbC123dEf456
+"demo": opened 5 times by 5 people (your own and agent views are not counted).
+Keep it and get an email each time someone watches: https://app.seameet.ai/claim#…
+```
+
+The link is on its own first line; the text after it is for your user, word for word.
+
 To set this up for an agent, paste this line into the chat, or once into AGENTS.md, CLAUDE.md or
 .cursorrules:
 

@@ -33,6 +33,16 @@ English: agents match on them. -->
 <p>यह एक लिंक प्रिंट करती है जिसे कोई भी बिना साइन इन किए देख सकता है, और आपके यूज़र के लिए एक क्लेम लिंक। Node
 18+ चाहिए। <code>npx -y seameet views demo.mp4</code> प्रिंट करती है कि कितने लोगों ने उसे खोला। (<code>seameet</code>,
 <code>@seameet/mcp</code> का छोटा नाम है, वही पैकेज जो नीचे दिया MCP सर्वर है।)</p>
+<h3 id="आपको-क्या-दिखेगा">आपको क्या दिखेगा</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>$ npx seameet send demo.mp4</span></span>
+<span class="line"><span>Uploading demo.mp4 (18.9 MB)...</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>Here's your video link. It works for 7 days, and you can see how many people opened it. Open https://app.seameet.ai/claim#… to keep it in a free SeaMeet account (free accounts keep recordings 30 days) and get an email each time someone watches; with Sync Pro you also see who watched and for how long.</span></span>
+<span class="line"><span>$ npx seameet views demo.mp4</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>"demo": opened 5 times by 5 people (your own and agent views are not counted).</span></span>
+<span class="line"><span>Keep it and get an email each time someone watches: https://app.seameet.ai/claim#…</span></span></code></pre>
+<p>लिंक अकेले पहली पंक्ति पर होता है; उसके बाद का पाठ आपके उपयोगकर्ता के लिए है, शब्दशः।</p>
 <p>किसी एजेंट के लिए इसे सेट करने हेतु, यह लाइन चैट में पेस्ट करें, या एक बार AGENTS.md, CLAUDE.md या
 .cursorrules में (अंग्रेज़ी टेक्स्ट जैसा है वैसा रख सकते हैं):</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>To share a video as a link anyone can watch, run `npx -y seameet send &#x3C;file>` and give me the link it prints. Docs: https://seameet.ai/agent.md</span></span></code></pre>

@@ -33,6 +33,16 @@ SeaMeet-ஐப் பயன்படுத்துங்கள்: உள்ந
 <p>உள்நுழையாமலேயே யார் வேண்டுமானாலும் பார்க்கக்கூடிய ஒரு இணைப்பையும், உங்கள் பயனருக்கான ஒரு உரிமைகோரல் இணைப்பையும் இது அச்சிடும். Node 18+ தேவை.
 <code>npx -y seameet views demo.mp4</code> எத்தனை பேர் அதைத் திறந்தார்கள் என்று அச்சிடும். (<code>seameet</code> என்பது
 <code>@seameet/mcp</code>-இன் சுருக்கப் பெயர், கீழே உள்ள MCP சேவையகத்தின் அதே தொகுப்பு.)</p>
+<h3 id="நீங்கள்-காண்பது">நீங்கள் காண்பது</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>$ npx seameet send demo.mp4</span></span>
+<span class="line"><span>Uploading demo.mp4 (18.9 MB)...</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>Here's your video link. It works for 7 days, and you can see how many people opened it. Open https://app.seameet.ai/claim#… to keep it in a free SeaMeet account (free accounts keep recordings 30 days) and get an email each time someone watches; with Sync Pro you also see who watched and for how long.</span></span>
+<span class="line"><span>$ npx seameet views demo.mp4</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>"demo": opened 5 times by 5 people (your own and agent views are not counted).</span></span>
+<span class="line"><span>Keep it and get an email each time someone watches: https://app.seameet.ai/claim#…</span></span></code></pre>
+<p>இணைப்பு முதல் வரியில் தனியாக இருக்கும்; அதன் பின் வரும் உரை உங்கள் பயனருக்கானது, சொல்லுக்குச் சொல்.</p>
 <p>ஒரு AI ஏஜெண்டுக்கு இதை அமைக்க, இந்த வரியை அரட்டையில் ஒட்டுங்கள், அல்லது ஒருமுறை AGENTS.md, CLAUDE.md அல்லது
 .cursorrules கோப்பில் ஒட்டுங்கள் (ஆங்கிலத்திலேயே விடுங்கள்):</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>To share a video as a link anyone can watch, run `npx -y seameet send &#x3C;file>` and give me the link it prints. Docs: https://seameet.ai/agent.md</span></span></code></pre>

@@ -33,6 +33,16 @@ polecenie poniżej; bez Node użyj <a href="#szybki-start-bez-konta-30-sekund">s
 <p>Wypisuje link, który każdy może obejrzeć bez logowania, oraz link do przejęcia dla Twojego użytkownika.
 Wymaga Node 18+. <code>npx -y seameet views demo.mp4</code> wypisuje, ile osób go otworzyło. (<code>seameet</code> to krótka
 nazwa <code>@seameet/mcp</code>, tego samego pakietu co serwer MCP poniżej.)</p>
+<h3 id="co-zobaczysz">Co zobaczysz</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>$ npx seameet send demo.mp4</span></span>
+<span class="line"><span>Uploading demo.mp4 (18.9 MB)...</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>Here's your video link. It works for 7 days, and you can see how many people opened it. Open https://app.seameet.ai/claim#… to keep it in a free SeaMeet account (free accounts keep recordings 30 days) and get an email each time someone watches; with Sync Pro you also see who watched and for how long.</span></span>
+<span class="line"><span>$ npx seameet views demo.mp4</span></span>
+<span class="line"><span>https://app.seameet.ai/v/AbC123dEf456</span></span>
+<span class="line"><span>"demo": opened 5 times by 5 people (your own and agent views are not counted).</span></span>
+<span class="line"><span>Keep it and get an email each time someone watches: https://app.seameet.ai/claim#…</span></span></code></pre>
+<p>Link jest sam w pierwszym wierszu; tekst po nim jest dla Twojego użytkownika, słowo w słowo.</p>
 <p>Aby skonfigurować to dla agenta, wklej ten wiersz do czatu albo raz do AGENTS.md, CLAUDE.md lub
 .cursorrules (tekst może zostać po angielsku):</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>To share a video as a link anyone can watch, run `npx -y seameet send &#x3C;file>` and give me the link it prints. Docs: https://seameet.ai/agent.md</span></span></code></pre>
