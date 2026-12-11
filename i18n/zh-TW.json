@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "SeaMeet | 您的 24/7 AI 會議助理",
-    "defaultDescription": "為高效率個人與高績效團隊建立的代理會議Copilot。SeaMeet 是您 24/7 AI 會議助理，負責記錄、轉錄、總結並提供洞察，讓每次會議都有效果。",
+    "defaultDescription": "為高效率個人與高績效團隊建立的 Agentic 會議 Copilot。SeaMeet 是您 24/7 AI 會議助理，負責記錄、轉錄、總結並提供洞察，讓每次會議都有效果。",
     "defaultKeywords": "AI 會議助手, 會議Copilot, 會議轉錄, 自動會議筆記, AI 筆記員, 會議生產力, 視頻會議工具"
   },
   "faq": {
@@ -5698,7 +5698,7 @@
       },
       "seavoice": {
         "title": "SeaVoice (語音自動駕駛)",
-        "description": "先進的語音 AI 基礎設施，通過最先進的 LLM 實現人性化的電話代理，用於來電和外撥"
+        "description": "先進的語音 AI 基礎設施，通過最先進的 LLM 實現人性化的電話 AI Agent，用於來電和外撥"
       }
     },
     "stats": {

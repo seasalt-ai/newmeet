@@ -131,7 +131,7 @@
   "home": {
     "hero": {
       "title": "为<1/><2>高效个人</2><3/>与<4>高绩效团队</4>打造的 Agentic 会议智能助理",
-      "subtitle": "每次会议节省20多分钟，一切尽在掌握。SeaMeet 的 AI 代理在您的电子邮件工作流中运行，并提供每日高管洞察，防止收入损失并减少团队摩擦。",
+      "subtitle": "每次会议节省20多分钟，一切尽在掌握。SeaMeet 的 AI Agent 在您的电子邮件工作流中运行，并提供每日高管洞察，防止收入损失并减少团队摩擦。",
       "ctaFree": "免费注册",
       "ctaSales": "安排高管演示",
       "rating": "4.9/5 来自 2,000+ 条评论",
@@ -163,7 +163,7 @@
       "conclusion": "会议后的下游工作通常比会议本身花费的时间更长。"
     },
     "individual": {
-      "title": "为高效个人打造：您基于电子邮件的 AI 代理",
+      "title": "为高效个人打造：您基于电子邮件的 AI Agent",
       "subtitle": "每次会议至少节省20多分钟",
       "sectionHeader": "使用 SeaMeet Agentic 智能助理",
       "transformationHeader": "见证转变",
@@ -1140,14 +1140,14 @@
   "whyAgentic": {
     "meta": {
       "title": "为何选择 Agentic AI 会议智能助理 | SeaMeet",
-      "description": "了解为什么 Agentic AI 代表了会议智能的未来。从被动工具转向主动、自主的 AI 代理。",
+      "description": "了解为什么 Agentic AI 代表了会议智能的未来。从被动工具转向主动、自主的 AI Agent。",
       "keywords": "agentic AI, 会议智能助理, 自主 AI, 会议智能, 主动 AI"
     },
     "hero": {
       "badge": "会议智能的未来",
       "title": "为何选择 <1>Agentic</1>？",
       "subtitle": "会议智能的范式转变",
-      "description": "从被动工具转向主动、自主的 AI 代理。SeaMeet 智能助理不仅记录会议——它还交付成果、确保对齐，并改变您团队的协作工作流程。",
+      "description": "从被动工具转向主动、自主的 AI Agent。SeaMeet 智能助理不仅记录会议——它还交付成果、确保对齐，并改变您团队的协作工作流程。",
       "ctaPrimary": "体验未来",
       "ctaSecondary": "观看演示"
     },
@@ -1166,10 +1166,10 @@
         "badge": "SeaMeet Agentic",
         "title": "自主与主动",
         "actions": {
-          "action1": "代理根据会议笔记起草客户提案",
-          "action2": "代理根据商定的交付成果创建工作说明书",
-          "action3": "代理更新 CRM 中的交易进展和后续步骤",
-          "action4": "代理向利益相关者发送个性化跟进邮件"
+          "action1": "AI Agent 根据会议笔记起草客户提案",
+          "action2": "AI Agent 根据商定的交付成果创建工作说明书",
+          "action3": "AI Agent 更新 CRM 中的交易进展和后续步骤",
+          "action4": "AI Agent 向利益相关者发送个性化跟进邮件"
         }
       },
       "results": {
@@ -1307,7 +1307,7 @@
     },
     "cta": {
       "title": "<0>告别</0>传统笔记员。<1/>让 Agentic AI 成为<2>日常工作流的</2>一部分。",
-      "description": "SeaMeet 智能助理不仅仅是一个工具，更是一个主动交付成果并简化工作流程的自主代理。",
+      "description": "SeaMeet 智能助理不仅仅是一个工具，更是一个主动交付成果并简化工作流程的自主 AI Agent。",
       "primaryButton": "免费注册",
       "secondaryButton": "安排高管演示"
     }
@@ -1360,7 +1360,7 @@
     },
     "solution": {
       "title": "您的每日领导智能，已送达",
-      "subtitle": "SeaMeet 团队计划将会议噪音转化为高管信号。我们的代理异步参加会议，分析每一次对话，并在每天早上将综合情报简报发送到您的收件箱。"
+      "subtitle": "SeaMeet 团队计划将会议噪音转化为高管信号。我们的 AI Agent 异步参加会议，分析每一次对话，并在每天早上将综合情报简报发送到您的收件箱。"
     },
     "chartSection": {
       "title": "组织智能的强制要求",
@@ -3201,7 +3201,7 @@
       },
       "hero": {
         "title": "SeaMeet Agentic Copilot",
-        "subtitle": "通过一个基于邮件的智能代理，实现对会议数据的交互式、对话式访问，从而改变您的会后工作效率。",
+        "subtitle": "通过一个基于邮件的 AI Agent，实现对会议数据的交互式、对话式访问，从而改变您的会后工作效率。",
         "tryCopilot": "试用 Copilot"
       },
       "emailDemo": {
@@ -5698,7 +5698,7 @@
       },
       "seavoice": {
         "title": "SeaVoice (语音自动驾驶)",
-        "description": "先进的语音 AI 基础设施，通过最先进的 LLM 实现人性化的电话代理，用于来电和外拨"
+        "description": "先进的语音 AI 基础设施，通过最先进的 LLM 实现人性化的电话 AI Agent，用于来电和外拨"
       }
     },
     "stats": {
@@ -5790,7 +5790,7 @@
       "description": "“为新项目创建一份工作说明书”"
     },
     "aiProcessing": {
-      "title": "AI 代理工作",
+      "title": "AI Agent 工作",
       "description": "SeaMeet 生成专业内容"
     },
     "executiveDigest": {
