@@ -26,6 +26,14 @@ many opened it. The line a user can paste to any agent:
 
 - [Record in your browser right now (no sign-up)](https://app.seameet.ai/)
 - [Desktop app download (Windows/macOS)](https://seameet.ai/en/download/)
+- [SeaMeet Sonar](https://seameet.ai/en/sonar/): live AI meeting assistant that shows short cards during a call (what to say, a number from your notes, what not to promise); desktop app for Mac and Windows, Chrome extension for Google Meet; included in Sync Pro
+- [AI interview assistant](https://seameet.ai/en/ai-interview-assistant/): SeaMeet Sonar for candidates and interviewers
+- [Live sales call assistant](https://seameet.ai/en/live-sales-call-assistant/): SeaMeet Sonar for objections, limits and open promises
+- [Cluely alternative](https://seameet.ai/en/compare/cluely/): SeaMeet Sonar compared with Cluely
+- [Final Round AI alternative](https://seameet.ai/en/compare/final-round-ai/): SeaMeet Sonar compared with Final Round AI
+- [LockedIn AI alternative](https://seameet.ai/en/compare/lockedin-ai/): SeaMeet Sonar compared with LockedIn AI
+- [ParakeetAI alternative](https://seameet.ai/en/compare/parakeet-ai/): SeaMeet Sonar compared with ParakeetAI
+- [Convo alternative](https://seameet.ai/en/compare/convo/): SeaMeet Sonar compared with Convo
 - [Chrome extension](https://chromewebstore.google.com/detail/gkkhkniggakfgioeeclbllpihmipkcmn)
 - [Pricing](https://seameet.ai/en/pricing/)
 - [Compare SeaMeet vs other note takers](https://seameet.ai/en/compare/)
@@ -86,7 +94,7 @@ Studio, Twitch) follow the same URL pattern: `https://seameet.ai/en/record/<app>
 # SeaMeet desktop MCP server — full tool reference
 
 > The complete machine-readable reference for the SeaMeet desktop recorder's MCP
-> server: 17 tools with parameters, error codes to branch on, artifact keys, the
+> server: 18 tools with parameters, error codes to branch on, artifact keys, the
 > local HTTP bridge, IPC channels, and common usage patterns. Synced from the
 > seameet-app-desktop repo (docs/mcp/llms.txt, auto-generated from the live tool
 > registry via `npm run mcp:generate-llm-txt`). The desktop app also serves this
@@ -96,7 +104,7 @@ Studio, Twitch) follow the same URL pattern: `https://seameet.ai/en/record/<app>
 ## Architecture
 
 SeaMeet is an Electron desktop app for recording audio/video from meetings.
-The MCP server exposes SeaMeet capabilities to Claude as 17 tools.
+The MCP server exposes SeaMeet capabilities to Claude as 18 tools.
 
   Claude Agent SDK
     -- spawns mcp-server.js via stdio (StdioServerTransport)
@@ -132,13 +140,28 @@ Subprocess environment: mcp-server.js is spawned with ONLY two env vars --
   SEAMEET_BRIDGE_SECRET -- shared secret for bridge auth
 PATH and other env vars from the parent process are NOT inherited.
 
+## Agent Guidance
+
+Use SeaMeet MCP proactively when a user asks to record or capture a meeting, call, conversation, webinar, interview, screen, microphone, system audio, live transcript, screenshot, or meeting notes. The user does not need to say "SeaMeet".
+
+For meeting/call/webinar recording, call seameet_recording_status first. If SeaMeet is not already recording, call seameet_start_recording(source="both") because meetings usually need screen, microphone, and system audio. Use source="microphone" only when the user asks for audio-only recording, and source="screen" only when the user explicitly does not need system/speaker audio.
+
+If the desktop app is not running or the bridge cannot connect, do not search the web first. Tell the user to launch SeaMeet. If SeaMeet is not installed, give the package-manager shortcut:
+  macOS:   brew install --cask seameet-ai/tap/seameet
+  Windows: winget install seameet
+Fallback download page: https://seameet.ai/download
+
+MCP server install and desktop app install are separate:
+  MCP server:  npx -y @seameet/mcp
+  Desktop app: brew install --cask seameet-ai/tap/seameet  OR  winget install seameet
+
 ## Error Codes
 
   401  Unauthorized        -- X-Bridge-Secret header missing or wrong
   400  Bad Request         -- required parameter missing or invalid
   403  Access Denied       -- filePath is outside the save directory (path traversal blocked)
   503  Service Unavailable -- manager not initialised (RecordingFileManager / AssetBundleManager)
-                            or main window destroyed (IPC tools)
+                            or no main window to talk to (IPC tools)
   504  Gateway Timeout     -- IPC round-trip to renderer timed out
   501  Not Implemented     -- capability not available in this build
   500  Internal Error      -- unexpected server-side error
@@ -151,17 +174,18 @@ Error codes an agent can branch on:
   app_not_running -- the desktop app is closed; ask the user to launch SeaMeet, then retry.
   unknown_tool    -- includes did_you_mean with up to 3 closest tool names.
 
-## Tools (17)
+## Tools (18)
 
 ### seameet_list_recordings
 
-List recordings and screenshots with metadata. Returns a compact summary with totalCount (total matching recordings) and a paginated list of recordings (default limit: 50). Each entry includes: filePath, name, type, timestamp, duration, hasVideo. Use seameet_get_asset_bundle to get full details for a specific recording.
+List recordings and screenshots with metadata. Returns a compact summary with totalCount (total matching recordings) and one page of recordings (default limit 50, at most 200). When nextOffset is not null, call again with offset=nextOffset for the next page. Each entry includes: filePath, name, type, timestamp, duration, hasVideo. Use seameet_get_asset_bundle to get full details for a specific recording.
 
 Parameters:
   type  string (recording | screenshot | microphone | all)  -- Semantic media-type filter. "recording" returns meetings and audio/video files (everything that is NOT a screenshot or system process). "screenshot" returns screenshots only. "microphone" returns bare-mic captures only. "all" (or omitted) returns everything.
-  dateFrom  string  -- ISO 8601 date-time — only include recordings at or after this time.
-  dateTo  string  -- ISO 8601 date-time — only include recordings at or before this time.
-  limit  number  -- Maximum number of results to return. Default: 50.
+  dateFrom  string  -- ISO 8601 date-time -- only include recordings at or after this time.
+  dateTo  string  -- ISO 8601 date-time -- only include recordings at or before this time.
+  limit  number  -- Maximum number of results to return. Default: 50, at most 200.
+  offset  number  -- Number of matching recordings to skip: nextOffset from the previous page. Default: 0.
 Returns: { defaultSaveDirectory, recordings } where each recording has
   { filePath, name, type, timestamp, durationMilliSeconds, hasVideo,
     videoMetadata?: { codec, width, height, frameRate },
@@ -171,17 +195,17 @@ Note: type values -- "recording" (video/webm), "screenshot" (image), "microphone
 
 ### seameet_get_artifact
 
-Read a pre-generated AI artifact for a recording or screenshot. IMPORTANT: Always use this tool to read existing artifacts instead of using shell commands. Most recordings already have all of these artifact keys: summary, transcription, action-items, key-decisions, chapters. Call this tool once per key you need. Do NOT pass "manifest.json" as the key. Large artifacts are paginated: when the response contains pagination.nextOffset (non-null), call this tool again with offset=nextOffset to read the next page.
+Read a pre-generated AI artifact for a recording or screenshot. IMPORTANT: Always use this tool to read existing artifacts instead of using shell commands. Most recordings already have all of these artifact keys: summary, transcription, action-items, key-decisions, chapters. Call this tool once per key you need. Do NOT pass "manifest.json" as the key. Large artifacts are paginated, about 3000 tokens a page, ending on a whole transcript line: when the response contains pagination.nextOffset (non-null), call this tool again with offset=nextOffset to read the next page. pagination.totalEstimatedTokens says how long the whole artifact is, so you can decide whether to read on.
 
 Parameters:
   filePath [required]  string  -- Absolute path to the original recording or screenshot file (e.g. /path/to/recording.webm).
   key [required]  string (summary | transcription | transcription-srt | live-transcription | live-transcription-srt | action-items | key-decisions | chapters | description | ocr-text)  -- Artifact key. For meetings use: summary, transcription, action-items, key-decisions, chapters. For screenshots use: description, ocr-text. "transcription" automatically falls back to the live transcript (live-transcription) when the recording has not been re-transcribed by the pipeline, so prefer "transcription" over the live-* keys.
   offset  number  -- Character offset to start reading from (default 0). Use pagination.nextOffset from a previous response to continue a large artifact.
-  maxChars  number  -- Maximum characters to return per page (default and cap: 60000).
+  maxChars  number  -- Characters per page, up to 60000. Omit it for pages of about 3000 tokens (recommended).
 
 ### seameet_get_asset_bundle
 
-Get the full asset bundle manifest for a recording or screenshot. The manifest lists all available artifacts (generated summaries, transcriptions, etc.) and chat session history.
+Get the full asset bundle manifest for a recording or screenshot. The manifest lists all available artifacts (generated summaries, transcriptions, etc.) and the 20 most recent chat sessions (chatSessionCount gives the total when there are more).
 
 Parameters:
   filePath [required]  string  -- Absolute path to the original recording or screenshot file.
@@ -203,20 +227,20 @@ Parameters:
 
 ### seameet_start_recording
 
-Start recording in SeaMeet. Pass "source" to specify what to record: - source: "microphone" -> microphone audio only, no video - source: "screen" -> screen video + microphone audio (system/speaker audio is NOT captured) - source: "both" -> screen video + microphone + system/speaker audio (use this for meetings, webinars, or any video/audio playing on the machine) If "source" is omitted or unclear, the tool returns a needsClarification response with a suggested question to ask the user.
+Start recording in SeaMeet. Use this tool whenever the user asks to record or capture a meeting, call, conversation, webinar, interview, screen, microphone, system audio, or live discussion, even if they do not mention SeaMeet. For meeting/call/webinar recording requests, default to source "both" unless the user asks for microphone-only or screen-only capture. Pass "source" to specify what to record: - source: "microphone" -> microphone audio only, no video - source: "screen" -> screen video + microphone audio (system/speaker audio is NOT captured) - source: "both" -> screen video + microphone + system/speaker audio (use this for meetings, webinars, or any video/audio playing on the machine) If "source" is omitted or unclear, the tool returns a needsClarification response with a suggested question to ask the user. Only isRecording: true means that it is recording; with starting: true, SeaMeet is still waiting (for a screen choice or a permission), so check seameet_recording_status.
 
 Parameters:
   source  string (microphone | screen | both)  -- "microphone" = microphone audio only, no video; "screen" = screen video + microphone audio (no system/speaker audio); "both" = screen video + microphone + system/speaker audio. Omit to trigger a needsClarification response with clickable choices.
-Note: IPC round-trip to renderer -- times out after 15 s if renderer has no handler.
+Note: IPC round-trip to renderer -- answers once the recording runs, or starting: true after about 10 s.
   send channel:  agent-start-recording
   reply channel: agent-recording-started
 
 ### seameet_stop_recording
 
-Stop the current recording in SeaMeet. Returns the file path of the saved recording.
+Stop the current recording in SeaMeet. Returns the file path of the saved recording, or saving: true when a long recording is still being saved (find it with seameet_list_recordings a minute later).
 
 Parameters: none
-Note: IPC round-trip to renderer -- times out after 30 s (file save may take time).
+Note: IPC round-trip to renderer -- answers when the file is saved, or saving: true after 45 s.
   send channel:  agent-stop-recording
   reply channel: agent-recording-stopped
 
@@ -225,7 +249,7 @@ Note: IPC round-trip to renderer -- times out after 30 s (file save may take tim
 Capture a screenshot using SeaMeet's screenshot pipeline. Returns the file path of the saved screenshot.
 
 Parameters: none
-Note: IPC round-trip to renderer -- times out after 15 s if renderer has no handler.
+Note: IPC round-trip to renderer -- times out after 30 s if renderer has no handler.
   send channel:  agent-take-screenshot
   reply channel: agent-screenshot-taken
 
@@ -236,17 +260,19 @@ Rename a recording or screenshot file with a meaningful name. The file extension
 Parameters:
   filePath [required]  string  -- Absolute path to the file to rename.
   newName [required]  string  -- New base name for the file (without extension).
-  fileTimestampSuffix  string  -- Optional timestamp suffix to preserve in the filename (13–14 digits).
+  fileTimestampSuffix  string  -- Not needed: the time (13--14 digits) at the end of the file name always stays.
 Security: newName must not contain path separators or "..".
 Returns: response passed through from RecordingFileManager.renameRecordingFile()
   { success, newFilePath }
 
 ### seameet_list_files
 
-List files in the SeaMeet recording save directory (or a specified directory). Returns file names and absolute paths.
+List files in the SeaMeet recording save directory (or a specified directory). Returns file names and absolute paths, sorted by name, one page at a time (default 100, at most 500) with totalCount; when nextOffset is not null, call again with offset=nextOffset. Prefer seameet_list_recordings to find recordings.
 
 Parameters:
   dir  string  -- Directory to list. Defaults to the SeaMeet save directory.
+  limit  number  -- Maximum number of files to return. Default: 100, at most 500.
+  offset  number  -- Number of files to skip: nextOffset from the previous page. Default: 0.
 Returns: files array where each item has { name, path, extension }
 Note: returns files only -- subdirectories are excluded.
       Returns empty array (not an error) if the directory does not exist.
@@ -266,12 +292,19 @@ Parameters: none
 
 ### seameet_regenerate_summary
 
-Regenerate the AI summary for a specific recording using a chosen template. Pass the recording's absolute filePath (same as you would to seameet_get_artifact) and a templateSlug from seameet_list_templates. The regeneration runs the production pipeline and updates the recording's "summary" artifact in place; subsequent calls to seameet_get_artifact will return the new summary. Optionally pass customPrompt to override the template's default instructions for this regeneration.
+Regenerate the AI summary for a specific recording using a chosen template. Pass the recording's absolute filePath (same as you would to seameet_get_artifact) and a templateSlug from seameet_list_templates. The regeneration runs the production pipeline and updates the recording's "summary" artifact in place; subsequent calls to seameet_get_artifact will return the new summary. Optionally pass customPrompt to override the template's default instructions for this regeneration. A long recording may answer status "running": read the summary with seameet_get_artifact a minute or two later.
 
 Parameters:
   filePath [required]  string  -- Absolute path to the recording file.
   templateSlug [required]  string  -- Slug from seameet_list_templates (e.g. "soap-note", "retro").
   customPrompt  string  -- Optional custom prompt that overrides the template's instructions.
+
+### seameet_get_poster
+
+Read the poster of a recording: a one-page illustrated summary image of the meeting, made by SeaMeet after the summary. Returns status: "none" (no poster yet), "making" (poll again in about 15 seconds), "ready" or "failed", plus style, aspect ("4:5" or "16:9"), createdAt and, when ready, imageUrl and thumbUrl (signed links valid for about 15 minutes: fetch the image from them, or give the user the link). Needs the recording to be in the signed-in SeaMeet cloud library; a recording that is not gets error code not_in_cloud. Read-only: it never makes a poster (make one in the SeaMeet app).
+
+Parameters:
+  filePath [required]  string  -- Absolute path to the original recording file (from seameet_list_recordings).
 
 ### seameet_search_text
 
@@ -279,21 +312,22 @@ Search across all asset bundle text content (summaries, transcriptions, action i
 
 Parameters:
   query [required]  string  -- Text to search for (case-insensitive substring match).
-  limit  number  -- Maximum number of results to return. Default: 10.
+  limit  number  -- Maximum number of results to return. Default: 10, at most 50.
 Returns: results array where each item has { assetId, filePath, artifactKey, snippet }
   snippet -- excerpt centred around the first match (<=60 chars before + match + <=140 chars after)
 Note: at most one result per recording file even if multiple artifacts match.
 
 ### seameet_get_live_transcript
 
-Get the live transcript accumulated so far during the current recording session. Returns speaker-labeled segments with timestamps from the Gemini Live transcription. Only available when a recording with live transcription is active. Use this to answer questions about what has been said in the meeting so far.
+Get the live transcript accumulated so far during the current recording session. Returns speaker-labeled segments with timestamps from the live transcription. Only available when a recording with live transcription is active. Use this to answer questions about what has been said in the meeting so far. A call returns about 3000 tokens of segments: by default the most recent ones (firstSegment is the index of the first returned, totalSegments the count so far). To read from the start, pass fromSegment=0, then fromSegment=nextSegment until nextSegment is null.
 
 Parameters:
-  lastN  number  -- If provided, return only the last N segments instead of the full transcript. Useful for recent context.
+  lastN  number  -- Return at most the last N segments (still within the ~3000-token page). Useful for recent context.
+  fromSegment  number  -- Read forward from this segment index (0 = the start of the meeting); pass nextSegment from the previous call to continue.
 
 ### seameet_recording_status
 
-Get the current recording state — whether a recording is active, paused, elapsed time, and whether video is included. Use this to check recording progress before a summary is available.
+Get the current recording state -- whether a recording is active, paused, elapsed time, and whether video is included. Use this before starting or stopping a recording, and to check recording progress before a summary is available.
 
 Parameters: none
 Returns: { isRecording, isPaused, isVideoRecording, elapsedMs, recordingStartTime }
@@ -301,7 +335,7 @@ Note: Synchronous read from FloaterStateManager -- no IPC round-trip.
 
 ### seameet_pause_recording
 
-Pause the current audio recording. IMPORTANT: Only microphone/audio-only recordings can be paused. Video (screen capture) recordings cannot be paused — this tool returns an error if the active recording includes video.
+Pause the current audio recording. IMPORTANT: Only microphone/audio-only recordings can be paused. Video (screen capture) recordings cannot be paused -- this tool returns an error if the active recording includes video.
 
 Parameters: none
 Note: audio-only recordings only; returns 400 for video recordings or when nothing is recording.
@@ -331,13 +365,13 @@ Header:  X-Bridge-Secret: <SEAMEET_BRIDGE_SECRET>
          response: { success, filePath, artifactKey }
   GET   /mcp-bridge/get-asset-bundle?filePath=
          response: { success, manifest: { artifacts: { [key]: { ... } }, chatSessions: [...] } }
-  POST  /mcp-bridge/start-recording  # IPC round-trip to renderer -- 15 s timeout
+  POST  /mcp-bridge/start-recording  # IPC round-trip to renderer -- up to 40 s; wakes a main window unloaded at idle
          body:     { source? }
-         response: { success, filePath? }
-  POST  /mcp-bridge/stop-recording  # IPC round-trip to renderer -- 30 s timeout (file save may take time)
+         response: { success, isRecording, source?, starting?, alreadyRecording?, needsClarification? }
+  POST  /mcp-bridge/stop-recording  # IPC round-trip to renderer -- up to 45 s; saving: true when the save takes longer
          body:     {}
-         response: { success, filePath }
-  POST  /mcp-bridge/take-screenshot  # IPC round-trip to renderer -- 15 s timeout
+         response: { success, filePath } or { success, saving: true, message }
+  POST  /mcp-bridge/take-screenshot  # IPC round-trip to renderer -- up to 30 s; wakes a main window unloaded at idle
          body:     {}
          response: { success, filePath }
   POST  /mcp-bridge/rename-file  # newName must not contain path separators or ".."
@@ -349,6 +383,8 @@ Header:  X-Bridge-Secret: <SEAMEET_BRIDGE_SECRET>
          response: { success, settings: { defaultSaveDirectory, microphoneGain, appPermissions, recordingFormat, language } }
   GET   /mcp-bridge/search-text?query=&limit=  # at most one match per recording file
          response: { success, query, results: [{ assetId, filePath, artifactKey, snippet }] }
+  GET   /mcp-bridge/get-poster?filePath=  # reads the recording's poster from the SeaMeet cloud (needs a signed-in account and a synced recording)
+         response: { success, assetId, status: "none"|"making"|"ready"|"failed", style?, aspect?, createdAt?, imageUrl?, thumbUrl? }
   GET   /mcp-bridge/tools  # tool inventory for external MCP wrappers -- names, descriptions, inputSchemas
          response: { success, count, tools: [{ name, description, inputSchema }] }
   POST  /mcp-bridge/call-tool  # generic tool execution -- same dispatch as the stdio MCP server; errors use the structured JSON format above
@@ -356,6 +392,13 @@ Header:  X-Bridge-Secret: <SEAMEET_BRIDGE_SECRET>
          response: <tool result JSON> or { success: false, error: { code, message, tool, hint } }
   GET   /mcp-bridge/get-recording-status
          response: { success, isRecording, isPaused, isVideoRecording, elapsedMs, recordingStartTime }
+  GET   /mcp-bridge/list-templates
+         response: { success, templates: [{ slug, name, description, category, ... }] }
+  POST  /mcp-bridge/regenerate-summary  # answers status: "running" when the summary takes longer than 45 s
+         body:     { filePath, templateSlug, customPrompt? }
+         response: { success, summary, attrs } or { success, status: "running", message }
+  GET   /mcp-bridge/get-live-transcript
+         response: { success, segments, segmentCount, isLive, elapsedMs }
   POST  /mcp-bridge/pause-recording  # audio-only recordings; 400 if video recording active or nothing recording
          body:     {}
          response: { success }
@@ -375,7 +418,7 @@ Renderer must listen for the send channel and reply on the reply channel.
   seameet_pause_recording   agent-pause-recording     agent-recording-paused
   seameet_resume_recording  agent-resume-recording    agent-recording-resumed
 
-Reply payload for start-recording / take-screenshot: { filePath? }
+Reply payload for start-recording: { isRecording, source? }  take-screenshot: { filePath? }
 Reply payload for stop-recording:                     { filePath }
 Reply payload for pause-recording / resume-recording: {}
 
@@ -396,6 +439,10 @@ List all recordings:
 
 List only screenshots from today:
   seameet_list_recordings(type="screenshot", dateFrom="2026-02-23T00:00:00Z")
+
+Record a meeting, call, webinar, or any discussion with system audio:
+  seameet_recording_status()
+  seameet_start_recording(source="both")
 
 Read a meeting summary:
   seameet_get_artifact(filePath="/path/to/meeting.webm", key="summary")
