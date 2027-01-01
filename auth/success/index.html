@@ -11,6 +11,13 @@
     (function () {
       var hash = window.location.hash || '';
       var params = new URLSearchParams(hash.slice(1));
+      var query = new URLSearchParams(window.location.search);
+      var code = query.get('code');
+      var deepLink = code
+        ? 'seameet://callback?code=' + encodeURIComponent(code)
+        : params.has('access_token') ? 'seameet://callback' + hash : null;
+      // Supabase puts an error in the hash, the query, or both.
+      var errors = params.has('error') ? params : query;
       var iconWrap = document.getElementById('icon-wrap');
       var icon = document.getElementById('icon');
       var titleEl = document.getElementById('title');
@@ -33,9 +40,8 @@
         return a;
       }
 
-      if (params.has('access_token')) {
+      if (deepLink) {
         // Success — fire the deep link
-        var deepLink = 'seameet://callback' + hash;
         titleEl.textContent = 'Sign-in successful';
         messageEl.textContent = 'Opening SeaMeet on your desktop…';
 
@@ -58,7 +64,7 @@
           }
         }, 200);
 
-        // Wipe tokens from the address bar so they don't linger
+        // Wipe the code or tokens from the address bar so they don't linger
         try {
           history.replaceState(null, '', '/auth/success');
         } catch (_) { /* ignore */ }
@@ -78,11 +84,11 @@
           }
           renderCountdown();
         }, 1000);
-      } else if (params.has('error')) {
+      } else if (errors.has('error')) {
         // OAuth error
         setErrorIcon();
-        var errCode = params.get('error') || 'Unknown error';
-        var errDesc = params.get('error_description') || '';
+        var errCode = errors.get('error') || 'Unknown error';
+        var errDesc = errors.get('error_description') || '';
         titleEl.textContent = 'Sign-in failed';
         multilingualEl.style.display = 'none';
         messageEl.textContent = 'We couldn’t complete sign-in. Open SeaMeet and try again.';
@@ -93,7 +99,7 @@
         actionsEl.appendChild(homeButton('Back to seameet.ai'));
         footnoteEl.textContent = '';
       } else {
-        // No hash — someone landed here directly without going through OAuth
+        // Nothing — someone landed here directly without going through OAuth
         titleEl.textContent = 'No sign-in data';
         multilingualEl.style.display = 'none';
         messageEl.textContent = 'Open SeaMeet and start sign-in from the app menu.';
